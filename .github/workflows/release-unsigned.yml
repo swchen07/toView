@@ -1,0 +1,31 @@
+name: Release unsigned preview
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build ad-hoc signed preview
+        run: ./script/package_unsigned.sh "$GITHUB_REF_NAME"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          dist/toView-*-macOS-*-unsigned.zip
+          dist/toView-*-macOS-*-unsigned.zip.sha256
+          dist/toView-*-Chrome-unpacked.zip
+          dist/toView-*-Chrome-unpacked.zip.sha256
+          --generate-notes
+          --title "toView $GITHUB_REF_NAME (unsigned preview)"

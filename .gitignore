@@ -1,0 +1,20 @@
+.DS_Store
+.codex/
+.build/
+.swiftpm/
+DerivedData/
+dist/
+*.xcuserstate
+**/xcuserdata/
+
+# Local data and secrets
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.p8
+*.p12
+*.key
+*.mobileprovision
