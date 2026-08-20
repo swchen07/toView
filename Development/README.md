@@ -6,7 +6,7 @@
 swift test --disable-sandbox
 ./script/build_and_run.sh --verify
 ./Development/Scripts/verify_release_archives.sh dist/*.zip
-./Development/Scripts/verify_release_version.sh v1.3.0
+./Development/Scripts/verify_release_version.sh v1.3.1
 ```
 
 `build_and_run.sh` 会直接启动 Debug 可执行文件，并注销该 Debug App 内嵌的扩展。这样本地开发不会在 Safari 中额外保留一份与 `/Applications/toView.app` 同名的扩展。若需要调试 Safari Extension 本体，请先确保系统中没有其他展开的 `toView.app` 副本，再从 Xcode 运行对应 scheme。

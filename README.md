@@ -202,7 +202,7 @@ pluginkit -mAvvv -p com.apple.Safari.web-extension
 生成与 GitHub Release 相同结构的未签名预览包：
 
 ```bash
-./Platforms/Packaging/package_unsigned.sh 1.3.0-preview
+./Platforms/Packaging/package_unsigned.sh 1.3.1-preview
 ```
 
 产物写入 `dist/`，包括 macOS 通用 App ZIP、Chrome unpacked ZIP 和各自的 SHA-256 校验文件。
@@ -210,10 +210,10 @@ pluginkit -mAvvv -p com.apple.Safari.web-extension
 每次创建公开 Release 都应使用新的版本号。发布前，同步修改 Xcode 工程中的 `MARKETING_VERSION`、递增 `CURRENT_PROJECT_VERSION`，并让 `Frontend/BrowserExtension/manifest.json` 的版本一致。先在本地验证：
 
 ```bash
-./Development/Scripts/verify_release_version.sh v1.3.0
+./Development/Scripts/verify_release_version.sh v1.3.1
 ```
 
-然后推送同版本 tag（也可以带渠道后缀，例如 `v1.3.0-preview`）。GitHub Actions 会先检查版本一致性、运行测试和打包，再创建 Release；App 的“检查更新”将在 Release 发布后读取到它。
+然后推送同版本 tag（也可以带渠道后缀，例如 `v1.3.1-preview`）。GitHub Actions 会先检查版本一致性、运行测试和打包，再创建 Release；App 的“检查更新”将在 Release 发布后读取到它。
 
 ## 实现概览
 

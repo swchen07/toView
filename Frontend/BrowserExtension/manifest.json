@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "toView",
   "description": "Save the current page to the local toView library.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAngZZ8NOxpJzrWtCjyvtg5pFP0kPWFa8lLNkqwoA/KxpCZcq2qD1+RiGABSh6IChFJWe4WYK3+WCYy8HrV4eWogPfw6DJX+k+jt0D8yY6vsKGcWepnDh9ytaVXhGyByRitqKFo/Sy7zf2Rcq8wVsSiPnmxHvqLWwCIc2ZKLbaIyy8VZdKK3Ydx4KCp0qnqCgMV54I3o6CbIjjDroRu9FxVM1hGBV5Q/us1XlIfCNrq8VUv8bUbhnUtb4ozHc7VnOPXeN7JLwQsFJLwrKha2dasExOip4Wn65zBNOpOZ9x264xBXEuxlHoJDwTgNXChCbReqoyJH24rhE16oOoR85hrQIDAQAB",
   "permissions": [
     "activeTab",

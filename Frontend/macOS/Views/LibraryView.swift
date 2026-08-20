@@ -328,22 +328,49 @@ struct LibraryView: View {
             .help("统一新建、改名和删除标签")
         }
 
-        ToolbarItem {
-            Toggle(isOn: $isInspectorPresented) {
-                Label("网页信息", systemImage: "sidebar.trailing")
-            }
-            .toggleStyle(.button)
-            .help(isInspectorPresented ? "隐藏网页信息" : "显示网页信息")
-        }
+        if #available(macOS 26.0, *) {
+            // A flexible spacer pushes search to the trailing side, while fixed
+            // spacing prevents Liquid Glass from merging adjacent toolbar items
+            // into the same shared background.
+            ToolbarSpacer(.flexible)
 
-        ToolbarItem(placement: .primaryAction) {
-            NativeToolbarSearchField(
-                text: $searchText,
-                prompt: "搜索标题、URL、笔记或标签"
-            )
-            .frame(width: 300)
-            .help("搜索标题、URL、笔记或标签")
+            ToolbarItem {
+                toolbarSearchField
+            }
+
+            ToolbarSpacer(.fixed)
+
+            ToolbarItem {
+                inspectorToolbarToggle
+            }
+        } else {
+            // Older macOS releases do not provide ToolbarSpacer. Distinct
+            // placements keep search centered and the inspector action trailing.
+            ToolbarItem(placement: .principal) {
+                toolbarSearchField
+            }
+
+            ToolbarItem(placement: .primaryAction) {
+                inspectorToolbarToggle
+            }
         }
+    }
+
+    private var toolbarSearchField: some View {
+        NativeToolbarSearchField(
+            text: $searchText,
+            prompt: "搜索标题、URL、笔记或标签"
+        )
+        .frame(minWidth: 220, idealWidth: 300, maxWidth: 320)
+        .help("搜索标题、URL、笔记或标签")
+    }
+
+    private var inspectorToolbarToggle: some View {
+        Toggle(isOn: $isInspectorPresented) {
+            Label("网页信息", systemImage: "sidebar.trailing")
+        }
+        .toggleStyle(.button)
+        .help(isInspectorPresented ? "隐藏网页信息" : "显示网页信息")
     }
 
     @ViewBuilder
