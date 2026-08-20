@@ -15,8 +15,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Verify release version
+        run: ./Development/Scripts/verify_release_version.sh "$GITHUB_REF_NAME"
+
+      - name: Run Swift tests
+        run: swift test --disable-sandbox
+
       - name: Build ad-hoc signed preview
-        run: ./script/package_unsigned.sh "$GITHUB_REF_NAME"
+        run: ./Platforms/Packaging/package_unsigned.sh "$GITHUB_REF_NAME"
+
+      - name: Verify release archive boundary
+        run: ./Development/Scripts/verify_release_archives.sh dist/*.zip
 
       - name: Publish GitHub Release
         env:

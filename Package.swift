@@ -14,7 +14,7 @@ let package = Package(
     targets: [
         .target(
             name: "toViewCore",
-            path: "toView/toView/Core",
+            path: "Storage",
             linkerSettings: [
                 .linkedLibrary("sqlite3")
             ]
@@ -22,31 +22,39 @@ let package = Package(
         .testTarget(
             name: "toViewCoreTests",
             dependencies: ["toViewCore"],
-            path: "Tests/toViewCoreTests"
+            path: "Development/Tests/toViewCoreTests"
         ),
         .target(
             name: "ChromeNativeHostCore",
-            path: "toView",
+            path: "Backend",
             exclude: [
-                "ChromeNativeHostMain",
-                "toView",
-                "toView Extension",
-                "toView.xcodeproj"
+                "Bridge/LocalBridgeServer.swift",
+                "ChromeNativeHost/Executable"
             ],
             sources: [
-                "Shared/LocalBridgeProtocol.swift",
-                "ChromeNativeHost/ChromeNativeMessagingHost.swift"
+                "Bridge/LocalBridgeProtocol.swift",
+                "ChromeNativeHost/Core/ChromeNativeMessagingHost.swift"
             ]
         ),
         .executableTarget(
             name: "toViewChromeHost",
             dependencies: ["ChromeNativeHostCore"],
-            path: "toView/ChromeNativeHostMain"
+            path: "Backend/ChromeNativeHost/Executable"
         ),
         .testTarget(
             name: "ChromeNativeHostTests",
             dependencies: ["ChromeNativeHostCore"],
-            path: "Tests/ChromeNativeHostTests"
+            path: "Development/Tests/ChromeNativeHostTests"
+        ),
+        .target(
+            name: "toViewUpdateCore",
+            path: "Features/SoftwareUpdate",
+            exclude: ["GitHubUpdateService.swift"]
+        ),
+        .testTarget(
+            name: "toViewUpdateCoreTests",
+            dependencies: ["toViewUpdateCore"],
+            path: "Development/Tests/toViewUpdateCoreTests"
         )
     ]
 )

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Frontend/Brand/toView-icon-master.png" width="128" alt="toView 图标">
+</p>
+
 # toView
 
 toView 是一个本地优先的 macOS 稍后阅读工具。它不需要账号、服务器或云同步；Safari 和 Chrome 保存的网页都进入同一个本地资料库。
@@ -16,38 +20,37 @@ toView 是一个本地优先的 macOS 稍后阅读工具。它不需要账号、
 4. 如果 macOS 仍然拦截，打开“系统设置 → 隐私与安全性”，在 toView 的提示旁点击“仍要打开”。
 5. 启动成功后，macOS 顶部菜单栏会出现 toView 图标。它是菜单栏 App，不显示 Dock 图标是正常的。
 
+升级时请直接替换 `/Applications/toView.app`。不要在 `/Applications` 中保留展开的 `toView.app.before-*` 或其他完整 App 备份；每个副本都包含同一个 Safari Extension，会在 Safari 中显示成多个同名条目。如需备份，请先压缩成 ZIP 并移出 `/Applications`。
+
 无论使用 Safari 还是 Chrome，保存网页时都必须让 toView App 保持运行。App 也应继续放在 `/Applications/toView.app`；移动 App 会让 Chrome 本机通信失效。
 
 ### 第二步 A：在 Chrome 中安装
 
-Chrome 除了上面的通用 App，还需要同一个 Release 中的第二个 ZIP。
+推荐直接使用 App 内的安装向导，不需要额外下载 Chrome ZIP：
 
-1. 下载 `toView-<版本>-Chrome-unpacked.zip`。
-2. 解压后会得到 `toView-Chrome` 文件夹。把整个文件夹放在长期保留的位置，例如“文稿”文件夹，不要继续放在可能被清理的临时目录。
-3. 打开“终端”，输入 `cd `（`cd` 后有一个空格），把 `toView-Chrome` 文件夹拖进终端窗口，然后按回车。
-4. 依次运行：
+1. 点击菜单栏 toView 图标，选择“设置…”，打开“浏览器”标签页。
+2. 先至少启动 Google Chrome 一次，再在 Google Chrome 一行点击“准备或更新”。
+3. 首次配置时，系统会要求你选择 Chrome 数据文件夹。确认窗口显示的是 `~/Library/Application Support/Google/Chrome`，然后点击“选择并准备”。toView 只会在其中写入自己的 `toView-Unpacked` 扩展目录和 `NativeMessagingHosts/com.shawn.toview.json`。后续更新会尽量复用这次授权；未签名预览版升级后如果授权失效，只需重新选择一次。
+4. toView 会自动准备扩展文件、注册本机通信组件、复制扩展目录路径并显示安装引导。点击“打开 Chrome”，在地址栏输入 `chrome://extensions` 后回车。
+5. 在 Chrome 中开启右上角“开发者模式”，点击“加载已解压的扩展程序”（Load unpacked）；在文件选择器按 ⇧⌘G，粘贴已复制的路径并选择 `toView-Unpacked` 文件夹。
+6. 确认扩展 ID 是 `keomhhohkangagccblehikpibokodglf`，并可在 Chrome 扩展菜单中将 toView 固定到工具栏。
 
-   ```bash
-   /bin/bash ./script/install_chrome_host.sh
-   /bin/bash ./script/check_chrome_host.sh
-   ```
+Chrome 的安全规则不允许普通本机 App 静默加载 unpacked extension，所以最后的“加载已解压”必须由你在当前 Chrome 个人资料中确认。toView 不会修改 Chrome Profile、扩展偏好或企业策略。
 
-   最后一行显示 `Chrome Native Messaging registration is ready.` 即表示注册完成。
+如果 App 内设置不可用，仍可下载同一个 Release 中的 `toView-<版本>-Chrome-unpacked.zip`，使用其中的手动安装脚本：
 
-   请直接以当前登录用户运行，不要在命令前添加 `sudo`。
+```bash
+/bin/bash ./script/install_chrome_host.sh
+/bin/bash ./script/check_chrome_host.sh
+```
 
-5. 在 Chrome 地址栏打开 `chrome://extensions`。
-6. 开启右上角“开发者模式”，点击“加载已解压的扩展程序”（Load unpacked）。
-7. 选择刚才解压出的 `toView-Chrome/WebExtension` 文件夹。
-8. 确认扩展 ID 是 `keomhhohkangagccblehikpibokodglf`，并可在 Chrome 扩展菜单中将 toView 固定到工具栏。
+手动安装时请直接以当前登录用户运行，不要添加 `sudo`；随后在 Chrome 中加载 ZIP 里的 `WebExtension` 文件夹。
 
-Chrome 会记住 unpacked extension 的绝对路径。加载后不要移动、改名或删除 `toView-Chrome` 及其中的 `WebExtension` 文件夹；如果必须移动，请在 `chrome://extensions` 中移除旧项，再从新位置重新“加载已解压的扩展程序”。
-
-更完整的说明见 [Chrome 安装与排错](docs/CHROME_INSTALL.md)。
+更完整的说明见 [Chrome 安装与排错](Platforms/ChromeExtension/INSTALL.md)。
 
 ### 第二步 B：在 Safari 中启用
 
-Safari 扩展已经包含在通用 App ZIP 中，不需要下载第二个文件。
+Safari 扩展已经包含在通用 App ZIP 中，不需要下载第二个文件。也可以从“toView → 设置… → 浏览器”点击“打开 Safari 设置”，直接打开对应设置页。
 
 1. 确认 `/Applications/toView.app` 已至少启动过一次，并保持运行。
 2. 打开“Safari → 设置 → 高级”，勾选“显示网页开发者功能”（Show features for web developers）。
@@ -58,7 +61,7 @@ Safari 扩展已经包含在通用 App ZIP 中，不需要下载第二个文件�
 
 Safari 16 及更早版本没有“开发者”设置标签页，请改用菜单栏中的“开发 → 允许未签名的扩展”。Safari 退出后通常会自动关闭“允许未签名的扩展”，下次启动 Safari 时需要重新允许；网页资料不会因此丢失。
 
-更完整的说明见 [未签名 App 与 Safari 扩展安装说明](docs/INSTALL_UNSIGNED.md)。
+更完整的说明见 [未签名 App 与 Safari 扩展安装说明](Platforms/SafariExtension/INSTALL_UNSIGNED.md)。
 
 ### 可选：校验下载文件
 
@@ -80,6 +83,16 @@ shasum -a 256 -c toView-*-Chrome-unpacked.zip.sha256
 
 浏览器内部页、扩展页、本地文件和其他非 HTTP(S) 地址不支持保存。重复保存同一个 URL 不会生成副本，而会更新时间、恢复为“待观看”并移到列表顶部。
 
+## 检查更新
+
+打开菜单栏中的“设置…”→“通用”→“软件更新”，点击“检查更新”。toView 会匿名读取本仓库公开的 GitHub Release 信息；下载者不需要 GitHub 账号，App 也不会保存 GitHub Token。
+
+- 已是最新版时，会显示 GitHub 当前发布版本。
+- 发现新版时，点击“前往 GitHub 下载”即可打开可信的 Release 页面。
+- 下载后先退出 toView，再用新版 `toView.app` 替换 `/Applications/toView.app`。本地资料库位于独立的 App 容器中，不会因替换 App 而丢失。
+
+当前为未签名预览版，因此更新检查不会在后台下载、执行或静默覆盖 App。这样可以避免绕过 macOS 的安全确认，也不会在 `/Applications` 中遗留多个包含同一 Safari Extension 的 App 副本。
+
 ## 主要功能
 
 - Safari 和 Chrome 一键保存当前网页的标题、URL 和 favicon。
@@ -93,7 +106,7 @@ shasum -a 256 -c toView-*-Chrome-unpacked.zip.sha256
 
 ## 隐私
 
-- 数据默认只写入本机 SQLite 数据库，不需要注册、登录或联网。
+- 数据默认只写入本机 SQLite 数据库，不需要注册或登录；保存、查看和管理资料库可完全离线。只有你主动点击“检查更新”时，App 才会请求公开的 GitHub Release 信息。
 - 扩展只在你点击工具栏按钮时读取当前标签页，不持续监控浏览历史。
 - 扩展使用最小权限 `activeTab` 和 `nativeMessaging`，不申请 `<all_urls>`。
 - 默认只保存网页元数据以及你填写的笔记和标签，不保存网页全文、截图或视频。
@@ -176,7 +189,7 @@ pluginkit -mAvvv -p com.apple.Safari.web-extension
 ./script/build_and_run.sh
 ```
 
-脚本会构建 macOS App、Safari Extension 和内置 Chrome Host，并启动最新 Debug 版本。其他可用模式：
+脚本会构建 macOS App、Safari Extension 和内置 Chrome Host，并直接启动最新 Debug 可执行文件。启动后它会注销 Debug 构建中内嵌的扩展，避免开发产物变成另一份同名 Safari Extension；Safari 继续使用 `/Applications/toView.app` 中的正式扩展。其他可用模式：
 
 ```bash
 ./script/build_and_run.sh --verify
@@ -188,10 +201,18 @@ pluginkit -mAvvv -p com.apple.Safari.web-extension
 生成与 GitHub Release 相同结构的未签名预览包：
 
 ```bash
-./script/package_unsigned.sh 0.1.0-preview
+./Platforms/Packaging/package_unsigned.sh 1.2.0-preview
 ```
 
 产物写入 `dist/`，包括 macOS 通用 App ZIP、Chrome unpacked ZIP 和各自的 SHA-256 校验文件。
+
+每次创建公开 Release 都应使用新的版本号。发布前，同步修改 Xcode 工程中的 `MARKETING_VERSION`、递增 `CURRENT_PROJECT_VERSION`，并让 `Frontend/BrowserExtension/manifest.json` 的版本一致。先在本地验证：
+
+```bash
+./Development/Scripts/verify_release_version.sh v1.2.0
+```
+
+然后推送同版本 tag（也可以带渠道后缀，例如 `v1.2.0-preview`）。GitHub Actions 会先检查版本一致性、运行测试和打包，再创建 Release；App 的“检查更新”将在 Release 发布后读取到它。
 
 ## 实现概览
 
@@ -201,15 +222,16 @@ Safari Web Extension ─→ Safari Native Handler ─┐
 Chrome MV3 Extension ─→ Chrome Native Host ────┘
 ```
 
-Safari 和 Chrome 共用主要 popup 前端代码。Chrome Host 内置在 App 中，并只接受固定扩展 ID `keomhhohkangagccblehikpibokodglf`。源码入口：
+Safari 和 Chrome 共用主要 popup 前端代码。Chrome Host 内置在 App 中，并只接受固定扩展 ID `keomhhohkangagccblehikpibokodglf`。
+
+源码按职责分为六层，详细依赖边界见 [ARCHITECTURE.md](ARCHITECTURE.md)：
 
 ```text
-WebExtension/                 Safari / Chrome 共用前端
-toView/toView.xcodeproj       macOS App 与扩展工程
-toView/toView/                SwiftUI App、数据层与服务
-toView/toView Extension/      Safari Native Messaging handler
-toView/ChromeNativeHost*/     Chrome Native Messaging Host
-Tests/                        数据层与 Host 测试
-script/                       构建、打包和安装脚本
-docs/                         详细安装说明
+Development/                  自动化测试；不进入面向用户的下载包
+Storage/                      数据模型、SQLite、URL 规范化与导出
+Features/                     资料库和浏览器集成功能
+Frontend/                     macOS SwiftUI 与浏览器共享前端
+Backend/                      本机桥接与 Chrome Native Host
+Platforms/                    macOS/Safari/Chrome 工程、安装和打包
+script/build_and_run.sh       本地构建、运行与诊断入口
 ```

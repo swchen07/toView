@@ -1,0 +1,953 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		018E6E803035F10A00A25015 /* ToViewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018E6E7F3035F10A00A25015 /* ToViewApp.swift */; };
+		018E6E913035F10A00A25015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 018E6E903035F10A00A25015 /* Assets.xcassets */; };
+		018E6E983035F10A00A25015 /* toView Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 018E6E973035F10A00A25015 /* toView Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		018E6E9D3035F10A00A25015 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018E6E9C3035F10A00A25015 /* SafariWebExtensionHandler.swift */; };
+		018E6EAD3035F10B00A25015 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 018E6EA93035F10B00A25015 /* popup.js */; };
+		018E6EAE3035F10B00A25015 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 018E6EAA3035F10B00A25015 /* popup.html */; };
+		018E6EAF3035F10B00A25015 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 018E6EAB3035F10B00A25015 /* manifest.json */; };
+		018E6EB03035F10B00A25015 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = 018E6EAC3035F10B00A25015 /* popup.css */; };
+		F30000000000000000000001 /* icon-16.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000001 /* icon-16.png */; };
+		F30000000000000000000002 /* icon-19.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000002 /* icon-19.png */; };
+		F30000000000000000000003 /* icon-32.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000003 /* icon-32.png */; };
+		F30000000000000000000004 /* icon-38.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000004 /* icon-38.png */; };
+		F30000000000000000000005 /* icon-48.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000005 /* icon-48.png */; };
+		F30000000000000000000006 /* icon-64.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000006 /* icon-64.png */; };
+		F30000000000000000000007 /* icon-96.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000007 /* icon-96.png */; };
+		F30000000000000000000008 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000008 /* icon-128.png */; };
+		F30000000000000000000009 /* icon-256.png in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000009 /* icon-256.png */; };
+		F3000000000000000000000A /* icon-512.png in Resources */ = {isa = PBXBuildFile; fileRef = F3100000000000000000000A /* icon-512.png */; };
+		A10000000000000000000001 /* SavedPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* SavedPage.swift */; };
+		A10000000000000000000002 /* URLNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* URLNormalizer.swift */; };
+		A10000000000000000000003 /* SQLiteSavedPageRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* SQLiteSavedPageRepository.swift */; };
+		A10000000000000000000004 /* LibraryExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* LibraryExporter.swift */; };
+		A10000000000000000000005 /* ReadingListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* ReadingListStore.swift */; };
+		A10000000000000000000006 /* LocalBridgeServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* LocalBridgeServer.swift */; };
+		A10000000000000000000007 /* SafariExtensionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* SafariExtensionService.swift */; };
+		A10000000000000000000008 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* LibraryView.swift */; };
+		A10000000000000000000009 /* MenuBarPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* MenuBarPanelView.swift */; };
+		A1000000000000000000000A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* SettingsView.swift */; };
+		A1000000000000000000000B /* LocalBridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* LocalBridgeProtocol.swift */; };
+		A1000000000000000000000C /* LocalBridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* LocalBridgeProtocol.swift */; };
+		A1000000000000000000000D /* PageMetadataInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* PageMetadataInspector.swift */; };
+		A1000000000000000000000E /* TagManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000D /* TagManagerView.swift */; };
+		A1000000000000000000000F /* ChromeIntegrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000E /* ChromeIntegrationService.swift */; };
+		A10000000000000000000010 /* BrowserIntegrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* BrowserIntegrationView.swift */; };
+		A10000000000000000000011 /* UpdateCheckCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* UpdateCheckCore.swift */; };
+		A10000000000000000000012 /* GitHubUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* GitHubUpdateService.swift */; };
+		A10000000000000000000013 /* SoftwareUpdateSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* SoftwareUpdateSettingsView.swift */; };
+		D20000000000000000000001 /* ChromeNativeMessagingHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000001 /* ChromeNativeMessagingHost.swift */; };
+		D20000000000000000000002 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000002 /* main.swift */; };
+		D20000000000000000000003 /* LocalBridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* LocalBridgeProtocol.swift */; };
+		D20000000000000000000004 /* toViewChromeHost in Embed Chrome Native Host */ = {isa = PBXBuildFile; fileRef = E20000000000000000000003 /* toViewChromeHost */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		018E6E993035F10A00A25015 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 018E6E743035F10A00A25015 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 018E6E963035F10A00A25015;
+			remoteInfo = "toView Extension";
+		};
+		F20000000000000000000008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 018E6E743035F10A00A25015 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F20000000000000000000004;
+			remoteInfo = toViewChromeHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		018E6EA43035F10A00A25015 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				018E6E983035F10A00A25015 /* toView Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2000000000000000000000A /* Embed Chrome Native Host */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				D20000000000000000000004 /* toViewChromeHost in Embed Chrome Native Host */,
+			);
+			name = "Embed Chrome Native Host";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		018E6E7C3035F10A00A25015 /* toView.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = toView.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		018E6E7F3035F10A00A25015 /* ToViewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToViewApp.swift; sourceTree = "<group>"; };
+		018E6E903035F10A00A25015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		018E6E923035F10A00A25015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		018E6E973035F10A00A25015 /* toView Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "toView Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		018E6E9C3035F10A00A25015 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		018E6E9E3035F10A00A25015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		018E6EA93035F10B00A25015 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
+		018E6EAA3035F10B00A25015 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
+		018E6EAB3035F10B00A25015 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		018E6EAC3035F10B00A25015 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = popup.css; sourceTree = "<group>"; };
+		F31000000000000000000001 /* icon-16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-16.png"; sourceTree = "<group>"; };
+		F31000000000000000000002 /* icon-19.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-19.png"; sourceTree = "<group>"; };
+		F31000000000000000000003 /* icon-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-32.png"; sourceTree = "<group>"; };
+		F31000000000000000000004 /* icon-38.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-38.png"; sourceTree = "<group>"; };
+		F31000000000000000000005 /* icon-48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-48.png"; sourceTree = "<group>"; };
+		F31000000000000000000006 /* icon-64.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-64.png"; sourceTree = "<group>"; };
+		F31000000000000000000007 /* icon-96.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-96.png"; sourceTree = "<group>"; };
+		F31000000000000000000008 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
+		F31000000000000000000009 /* icon-256.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-256.png"; sourceTree = "<group>"; };
+		F3100000000000000000000A /* icon-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-512.png"; sourceTree = "<group>"; };
+		B10000000000000000000001 /* SavedPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPage.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* URLNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLNormalizer.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* SQLiteSavedPageRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLiteSavedPageRepository.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* LibraryExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryExporter.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* ReadingListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingListStore.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* LocalBridgeServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeServer.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* SafariExtensionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariExtensionService.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		B10000000000000000000009 /* MenuBarPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanelView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* LocalBridgeProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeProtocol.swift; sourceTree = "<group>"; };
+		B1000000000000000000000C /* PageMetadataInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageMetadataInspector.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* TagManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagManagerView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000E /* ChromeIntegrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeIntegrationService.swift; sourceTree = "<group>"; };
+		B1000000000000000000000F /* BrowserIntegrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserIntegrationView.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* UpdateCheckCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckCore.swift; sourceTree = "<group>"; };
+		B10000000000000000000011 /* GitHubUpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubUpdateService.swift; sourceTree = "<group>"; };
+		B10000000000000000000012 /* SoftwareUpdateSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftwareUpdateSettingsView.swift; sourceTree = "<group>"; };
+		E20000000000000000000001 /* ChromeNativeMessagingHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeNativeMessagingHost.swift; sourceTree = "<group>"; };
+		E20000000000000000000002 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		E20000000000000000000003 /* toViewChromeHost */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = toViewChromeHost; sourceTree = BUILT_PRODUCTS_DIR; };
+		E20000000000000000000004 /* toView.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = toView.entitlements; sourceTree = "<group>"; };
+		E20000000000000000000005 /* toViewExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = toViewExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		018E6E793035F10A00A25015 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		018E6E943035F10A00A25015 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F20000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		018E6E733035F10A00A25015 = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000001 /* Storage */,
+				C10000000000000000000002 /* Features */,
+				C30000000000000000000001 /* Frontend */,
+				C30000000000000000000002 /* Backend */,
+				C30000000000000000000003 /* Platforms */,
+				018E6E7D3035F10A00A25015 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		018E6E7D3035F10A00A25015 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E7C3035F10A00A25015 /* toView.app */,
+				018E6E973035F10A00A25015 /* toView Extension.appex */,
+				E20000000000000000000003 /* toViewChromeHost */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000001 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				C31000000000000000000001 /* Models */,
+				C31000000000000000000002 /* Persistence */,
+				C31000000000000000000003 /* Export */,
+				C31000000000000000000004 /* Utilities */,
+			);
+			path = ../../Storage;
+			sourceTree = SOURCE_ROOT;
+		};
+		C31000000000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* SavedPage.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000002 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000003 /* SQLiteSavedPageRepository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000003 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000004 /* LibraryExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000004 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000002 /* URLNormalizer.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000002 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				C31000000000000000000005 /* Library */,
+				C31000000000000000000006 /* BrowserIntegration */,
+				C41000000000000000000001 /* SoftwareUpdate */,
+			);
+			path = ../../Features;
+			sourceTree = SOURCE_ROOT;
+		};
+		C31000000000000000000005 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000005 /* ReadingListStore.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000006 /* BrowserIntegration */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000007 /* SafariExtensionService.swift */,
+				B1000000000000000000000E /* ChromeIntegrationService.swift */,
+			);
+			path = BrowserIntegration;
+			sourceTree = "<group>";
+		};
+		C41000000000000000000001 /* SoftwareUpdate */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000010 /* UpdateCheckCore.swift */,
+				B10000000000000000000011 /* GitHubUpdateService.swift */,
+			);
+			path = SoftwareUpdate;
+			sourceTree = "<group>";
+		};
+		C30000000000000000000001 /* Frontend */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E7E3035F10A00A25015 /* macOS */,
+				018E6EA83035F10B00A25015 /* BrowserExtension */,
+			);
+			path = ../../Frontend;
+			sourceTree = SOURCE_ROOT;
+		};
+		018E6E7E3035F10A00A25015 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				C31000000000000000000007 /* App */,
+				C10000000000000000000004 /* Views */,
+				018E6E813035F10A00A25015 /* Resources */,
+				C31000000000000000000008 /* Configuration */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000007 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E7F3035F10A00A25015 /* ToViewApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000F /* BrowserIntegrationView.swift */,
+				B10000000000000000000008 /* LibraryView.swift */,
+				B1000000000000000000000C /* PageMetadataInspector.swift */,
+				B1000000000000000000000D /* TagManagerView.swift */,
+				B10000000000000000000009 /* MenuBarPanelView.swift */,
+				B10000000000000000000012 /* SoftwareUpdateSettingsView.swift */,
+				B1000000000000000000000A /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		018E6E813035F10A00A25015 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E903035F10A00A25015 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000008 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E923035F10A00A25015 /* Info.plist */,
+				E20000000000000000000004 /* toView.entitlements */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		018E6EA83035F10B00A25015 /* BrowserExtension */ = {
+			isa = PBXGroup;
+			children = (
+				018E6EA93035F10B00A25015 /* popup.js */,
+				018E6EAA3035F10B00A25015 /* popup.html */,
+				018E6EAB3035F10B00A25015 /* manifest.json */,
+				018E6EAC3035F10B00A25015 /* popup.css */,
+				F31000000000000000000001 /* icon-16.png */,
+				F31000000000000000000002 /* icon-19.png */,
+				F31000000000000000000003 /* icon-32.png */,
+				F31000000000000000000004 /* icon-38.png */,
+				F31000000000000000000005 /* icon-48.png */,
+				F31000000000000000000006 /* icon-64.png */,
+				F31000000000000000000007 /* icon-96.png */,
+				F31000000000000000000008 /* icon-128.png */,
+				F31000000000000000000009 /* icon-256.png */,
+				F3100000000000000000000A /* icon-512.png */,
+			);
+			path = BrowserExtension;
+			sourceTree = "<group>";
+		};
+		C30000000000000000000002 /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000003 /* Bridge */,
+				F20000000000000000000001 /* ChromeNativeHost */,
+			);
+			path = ../../Backend;
+			sourceTree = SOURCE_ROOT;
+		};
+		C10000000000000000000003 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000B /* LocalBridgeProtocol.swift */,
+				B10000000000000000000006 /* LocalBridgeServer.swift */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000001 /* ChromeNativeHost */ = {
+			isa = PBXGroup;
+			children = (
+				C31000000000000000000009 /* Core */,
+				C3100000000000000000000A /* Executable */,
+			);
+			path = ChromeNativeHost;
+			sourceTree = "<group>";
+		};
+		C31000000000000000000009 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E20000000000000000000001 /* ChromeNativeMessagingHost.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		C3100000000000000000000A /* Executable */ = {
+			isa = PBXGroup;
+			children = (
+				E20000000000000000000002 /* main.swift */,
+			);
+			path = Executable;
+			sourceTree = "<group>";
+		};
+		C30000000000000000000003 /* Platforms */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E9B3035F10A00A25015 /* SafariExtension */,
+			);
+			path = ..;
+			sourceTree = SOURCE_ROOT;
+		};
+		018E6E9B3035F10A00A25015 /* SafariExtension */ = {
+			isa = PBXGroup;
+			children = (
+				018E6E9C3035F10A00A25015 /* SafariWebExtensionHandler.swift */,
+				018E6E9E3035F10A00A25015 /* Info.plist */,
+				E20000000000000000000005 /* toViewExtension.entitlements */,
+			);
+			path = SafariExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		018E6E7B3035F10A00A25015 /* toView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 018E6EA53035F10A00A25015 /* Build configuration list for PBXNativeTarget "toView" */;
+			buildPhases = (
+				018E6E783035F10A00A25015 /* Sources */,
+				018E6E793035F10A00A25015 /* Frameworks */,
+				018E6E7A3035F10A00A25015 /* Resources */,
+				018E6EA43035F10A00A25015 /* Embed Foundation Extensions */,
+				F2000000000000000000000A /* Embed Chrome Native Host */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				018E6E9A3035F10A00A25015 /* PBXTargetDependency */,
+				F20000000000000000000009 /* PBXTargetDependency */,
+			);
+			name = toView;
+			packageProductDependencies = (
+			);
+			productName = toView;
+			productReference = 018E6E7C3035F10A00A25015 /* toView.app */;
+			productType = "com.apple.product-type.application";
+		};
+		018E6E963035F10A00A25015 /* toView Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 018E6EA13035F10A00A25015 /* Build configuration list for PBXNativeTarget "toView Extension" */;
+			buildPhases = (
+				018E6E933035F10A00A25015 /* Sources */,
+				018E6E943035F10A00A25015 /* Frameworks */,
+				018E6E953035F10A00A25015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "toView Extension";
+			packageProductDependencies = (
+			);
+			productName = "toView Extension";
+			productReference = 018E6E973035F10A00A25015 /* toView Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F20000000000000000000004 /* toViewChromeHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F20000000000000000000005 /* Build configuration list for PBXNativeTarget "toViewChromeHost" */;
+			buildPhases = (
+				F20000000000000000000003 /* Sources */,
+				F20000000000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = toViewChromeHost;
+			packageProductDependencies = (
+			);
+			productName = toViewChromeHost;
+			productReference = E20000000000000000000003 /* toViewChromeHost */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		018E6E743035F10A00A25015 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					018E6E7B3035F10A00A25015 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					018E6E963035F10A00A25015 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					F20000000000000000000004 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 018E6E773035F10A00A25015 /* Build configuration list for PBXProject "toView" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 018E6E733035F10A00A25015;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 018E6E7D3035F10A00A25015 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				018E6E7B3035F10A00A25015 /* toView */,
+				018E6E963035F10A00A25015 /* toView Extension */,
+				F20000000000000000000004 /* toViewChromeHost */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		018E6E7A3035F10A00A25015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				018E6E913035F10A00A25015 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		018E6E953035F10A00A25015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				018E6EB03035F10B00A25015 /* popup.css in Resources */,
+				018E6EAD3035F10B00A25015 /* popup.js in Resources */,
+				018E6EAF3035F10B00A25015 /* manifest.json in Resources */,
+				018E6EAE3035F10B00A25015 /* popup.html in Resources */,
+				F30000000000000000000001 /* icon-16.png in Resources */,
+				F30000000000000000000002 /* icon-19.png in Resources */,
+				F30000000000000000000003 /* icon-32.png in Resources */,
+				F30000000000000000000004 /* icon-38.png in Resources */,
+				F30000000000000000000005 /* icon-48.png in Resources */,
+				F30000000000000000000006 /* icon-64.png in Resources */,
+				F30000000000000000000007 /* icon-96.png in Resources */,
+				F30000000000000000000008 /* icon-128.png in Resources */,
+				F30000000000000000000009 /* icon-256.png in Resources */,
+				F3000000000000000000000A /* icon-512.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		018E6E783035F10A00A25015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* SavedPage.swift in Sources */,
+				A10000000000000000000002 /* URLNormalizer.swift in Sources */,
+				A10000000000000000000003 /* SQLiteSavedPageRepository.swift in Sources */,
+				A10000000000000000000004 /* LibraryExporter.swift in Sources */,
+				A10000000000000000000005 /* ReadingListStore.swift in Sources */,
+				A10000000000000000000006 /* LocalBridgeServer.swift in Sources */,
+				A10000000000000000000007 /* SafariExtensionService.swift in Sources */,
+				A1000000000000000000000F /* ChromeIntegrationService.swift in Sources */,
+				A10000000000000000000011 /* UpdateCheckCore.swift in Sources */,
+				A10000000000000000000012 /* GitHubUpdateService.swift in Sources */,
+				A10000000000000000000010 /* BrowserIntegrationView.swift in Sources */,
+				A10000000000000000000008 /* LibraryView.swift in Sources */,
+				A1000000000000000000000D /* PageMetadataInspector.swift in Sources */,
+				A1000000000000000000000E /* TagManagerView.swift in Sources */,
+				A10000000000000000000009 /* MenuBarPanelView.swift in Sources */,
+				A10000000000000000000013 /* SoftwareUpdateSettingsView.swift in Sources */,
+				A1000000000000000000000A /* SettingsView.swift in Sources */,
+				A1000000000000000000000B /* LocalBridgeProtocol.swift in Sources */,
+				018E6E803035F10A00A25015 /* ToViewApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		018E6E933035F10A00A25015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				018E6E9D3035F10A00A25015 /* SafariWebExtensionHandler.swift in Sources */,
+				A1000000000000000000000C /* LocalBridgeProtocol.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F20000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D20000000000000000000001 /* ChromeNativeMessagingHost.swift in Sources */,
+				D20000000000000000000002 /* main.swift in Sources */,
+				D20000000000000000000003 /* LocalBridgeProtocol.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		018E6E9A3035F10A00A25015 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 018E6E963035F10A00A25015 /* toView Extension */;
+			targetProxy = 018E6E993035F10A00A25015 /* PBXContainerItemProxy */;
+		};
+		F20000000000000000000009 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F20000000000000000000004 /* toViewChromeHost */;
+			targetProxy = F20000000000000000000008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		018E6E9F3035F10A00A25015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		018E6EA03035F10A00A25015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		018E6EA23035F10A00A25015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../SafariExtension/toViewExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../SafariExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "toView Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.2.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		018E6EA33035F10A00A25015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../SafariExtension/toViewExtension.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../SafariExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "toView Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.2.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		018E6EA63035F10A00A25015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../Frontend/macOS/Configuration/toView.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../Frontend/macOS/Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = toView;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				OTHER_LDFLAGS = (
+					-lsqlite3,
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		018E6EA73035F10A00A25015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../Frontend/macOS/Configuration/toView.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../../Frontend/macOS/Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = toView;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				OTHER_LDFLAGS = (
+					-lsqlite3,
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F20000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview.chrome-host;
+				PRODUCT_NAME = toViewChromeHost;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F20000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shawn.toview.chrome-host;
+				PRODUCT_NAME = toViewChromeHost;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		018E6E773035F10A00A25015 /* Build configuration list for PBXProject "toView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				018E6E9F3035F10A00A25015 /* Debug */,
+				018E6EA03035F10A00A25015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		018E6EA13035F10A00A25015 /* Build configuration list for PBXNativeTarget "toView Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				018E6EA23035F10A00A25015 /* Debug */,
+				018E6EA33035F10A00A25015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		018E6EA53035F10A00A25015 /* Build configuration list for PBXNativeTarget "toView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				018E6EA63035F10A00A25015 /* Debug */,
+				018E6EA73035F10A00A25015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F20000000000000000000005 /* Build configuration list for PBXNativeTarget "toViewChromeHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000000000000000000006 /* Debug */,
+				F20000000000000000000007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 018E6E743035F10A00A25015 /* Project object */;
+}

@@ -1,0 +1,6 @@
+Development export-ignore
+Development/** export-ignore
+.github export-ignore
+.github/** export-ignore
+.codex export-ignore
+.codex/** export-ignore
