@@ -51,7 +51,10 @@ struct ToViewApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuBarPanelView(safariExtensionService: safariExtensionService)
+            MenuBarPanelView(
+                safariExtensionService: safariExtensionService,
+                chromeIntegrationService: chromeIntegrationService
+            )
                 .environmentObject(store)
         } label: {
             Label {

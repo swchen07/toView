@@ -32,7 +32,6 @@ struct LibraryView: View {
     @State private var isConfirmingDelete = false
     @SceneStorage("library.isInspectorPresented") private var isInspectorPresented = true
     @State private var isShowingTagManager = false
-    @State private var inspectorWidth: CGFloat = 320
 
     private var selectedSection: LibrarySection {
         get { LibrarySection(rawValue: selectedSectionRawValue) ?? .pending }
@@ -145,23 +144,34 @@ struct LibraryView: View {
 
     private var libraryNavigation: some View {
         NavigationSplitView {
-            List(selection: sectionSelection) {
-                ForEach(LibrarySection.allCases) { section in
-                    Label {
-                        HStack {
-                            Text(section.title)
-                            Spacer()
-                            Text("\(count(for: section))")
-                                .foregroundStyle(.secondary)
-                                .monospacedDigit()
+            VStack(spacing: 0) {
+                List(selection: sectionSelection) {
+                    ForEach(LibrarySection.allCases) { section in
+                        Label {
+                            HStack {
+                                Text(section.title)
+                                Spacer()
+                                Text("\(count(for: section))")
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+                        } icon: {
+                            Image(systemName: section.systemImage)
                         }
-                    } icon: {
-                        Image(systemName: section.systemImage)
+                        .tag(section)
                     }
-                    .tag(section)
                 }
+                .listStyle(.sidebar)
+
+                Divider()
+
+                HStack(spacing: 8) {
+                    sidebarSettingsEntry
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
             }
-            .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(min: 170, ideal: 190, max: 240)
         } detail: {
             VStack(spacing: 0) {
@@ -181,17 +191,31 @@ struct LibraryView: View {
             selectionCount: actionableSelectedPageIDs.count
         )
         .environmentObject(store)
-        .background {
-            GeometryReader { proxy in
-                Color.clear
-                    .onAppear {
-                        updateInspectorWidth(proxy.size.width)
-                    }
-                    .onChange(of: proxy.size.width) { width in
-                        updateInspectorWidth(width)
-                    }
+    }
+
+    @ViewBuilder
+    private var sidebarSettingsEntry: some View {
+        if #available(macOS 14.0, *) {
+            SettingsLink {
+                sidebarSettingsLabel
             }
+            .buttonStyle(.borderless)
+            .help("打开设置")
+        } else {
+            Button(action: openLegacySettingsWindow) {
+                sidebarSettingsLabel
+            }
+            .buttonStyle(.borderless)
+            .help("打开设置")
         }
+    }
+
+    private var sidebarSettingsLabel: some View {
+        Image(systemName: "gearshape")
+            .font(.system(size: 15, weight: .medium))
+            .frame(width: 28, height: 24)
+            .contentShape(Rectangle())
+            .accessibilityLabel("设置")
     }
 
     @ViewBuilder
@@ -302,7 +326,9 @@ struct LibraryView: View {
                 Label("管理标签", systemImage: "tag")
             }
             .help("统一新建、改名和删除标签")
+        }
 
+        ToolbarItem {
             Toggle(isOn: $isInspectorPresented) {
                 Label("网页信息", systemImage: "sidebar.trailing")
             }
@@ -315,19 +341,9 @@ struct LibraryView: View {
                 text: $searchText,
                 prompt: "搜索标题、URL、笔记或标签"
             )
-            .frame(width: toolbarSearchFieldWidth)
+            .frame(width: 300)
             .help("搜索标题、URL、笔记或标签")
         }
-    }
-
-    private var toolbarSearchFieldWidth: CGFloat {
-        guard isInspectorPresented else { return 300 }
-        return min(max(inspectorWidth - 16, 220), 404)
-    }
-
-    private func updateInspectorWidth(_ width: CGFloat) {
-        guard width > 0, abs(inspectorWidth - width) > 0.5 else { return }
-        inspectorWidth = width
     }
 
     @ViewBuilder
@@ -434,6 +450,13 @@ struct LibraryView: View {
 
         guard panel.runModal() == .OK, let destinationURL = panel.url else { return }
         Task { await store.export(kind, to: destinationURL) }
+    }
+
+    private func openLegacySettingsWindow() {
+        NSApp.activate(ignoringOtherApps: true)
+        if !NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil) {
+            _ = NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+        }
     }
 }
 
@@ -583,7 +606,7 @@ private struct LibraryEmptyView: View {
                 .foregroundStyle(.secondary)
             Text(isSearching ? "没有匹配的网页" : "\(section)列表为空")
                 .font(.title3.weight(.semibold))
-            Text(isSearching ? "尝试搜索其他标题、URL、笔记或标签。" : "在 Safari 中使用 toView 扩展保存网页。")
+            Text(isSearching ? "尝试搜索其他标题、URL、笔记或标签。" : "在 Safari 或 Chrome 中使用 toView 扩展保存网页。")
                 .foregroundStyle(.secondary)
         }
         .padding(32)

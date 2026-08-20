@@ -1,18 +1,27 @@
 import AppKit
 import SwiftUI
 
+enum ToViewSettingsTab: String {
+    static let selectionKey = "toViewSettingsSelectedTab"
+
+    case general
+    case browsers
+}
+
 struct SettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(ToViewSettingsTab.selectionKey) private var selectedTab = ToViewSettingsTab.general.rawValue
     @ObservedObject var safariExtensionService: SafariExtensionService
     @ObservedObject var chromeIntegrationService: ChromeIntegrationService
     @ObservedObject var updateService: GitHubUpdateService
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             GeneralSettingsView(updateService: updateService)
                 .tabItem {
                     Label("通用", systemImage: "gearshape")
                 }
+                .tag(ToViewSettingsTab.general.rawValue)
 
             BrowserIntegrationView(
                 safariExtensionService: safariExtensionService,
@@ -21,6 +30,7 @@ struct SettingsView: View {
             .tabItem {
                 Label("浏览器", systemImage: "puzzlepiece.extension")
             }
+            .tag(ToViewSettingsTab.browsers.rawValue)
         }
         .frame(width: 580, height: 520)
         .task {

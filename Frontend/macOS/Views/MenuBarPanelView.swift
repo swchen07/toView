@@ -19,6 +19,7 @@ struct MenuBarPanelView: View {
     @Environment(\.openWindow) private var openWindow
     @EnvironmentObject private var store: ReadingListStore
     @ObservedObject var safariExtensionService: SafariExtensionService
+    @ObservedObject var chromeIntegrationService: ChromeIntegrationService
 
     @AppStorage("menuBarItemLimit") private var itemLimit = 8
     @State private var selectedSection: Section = .pending
@@ -39,6 +40,7 @@ struct MenuBarPanelView: View {
         .frame(width: 390, height: 500)
         .task {
             await store.reload()
+            refreshBrowserIntegrationStates()
         }
     }
 
@@ -95,7 +97,7 @@ struct MenuBarPanelView: View {
                     .foregroundStyle(.secondary)
                 Text(selectedSection == .pending ? "没有待看网页" : "还没有归档网页")
                     .font(.headline)
-                Text(selectedSection == .pending ? "在 Safari 中点击 toView 即可保存当前页面。" : "归档后的网页会出现在这里。")
+                Text(selectedSection == .pending ? "在 Safari 或 Chrome 中点击 toView 即可保存当前页面。" : "归档后的网页会出现在这里。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -163,11 +165,7 @@ struct MenuBarPanelView: View {
                 Spacer()
 
                 Menu {
-                    Button {
-                        safariExtensionService.openSafariExtensionSettings()
-                    } label: {
-                        Label("Safari 扩展设置…", systemImage: "safari")
-                    }
+                    pluginMenu
 
                     settingsEntry
 
@@ -185,6 +183,85 @@ struct MenuBarPanelView: View {
             }
             .padding(12)
         }
+    }
+
+    private var pluginMenu: some View {
+        Menu {
+            Button(action: {}) {
+                Label(safariPluginStatusTitle, systemImage: safariPluginStatusImage)
+            }
+            .disabled(true)
+
+            if chromeIntegrationService.state == .ready {
+                Button(action: {}) {
+                    // Chrome exposes no API for a native App to confirm whether
+                    // an unpacked extension is enabled. Only report what toView
+                    // can verify: the files and Native Messaging host are ready.
+                    Label("Chrome：已准备，启用需确认", systemImage: "checkmark.circle")
+                }
+                .disabled(true)
+            }
+
+            Divider()
+
+            Button {
+                openBrowserIntegrationSettings()
+            } label: {
+                Label("管理浏览器插件…", systemImage: "slider.horizontal.3")
+            }
+
+            Button {
+                refreshBrowserIntegrationStates()
+            } label: {
+                Label("刷新插件状态", systemImage: "arrow.clockwise")
+            }
+            .disabled(
+                safariExtensionService.state == .checking
+                    || chromeIntegrationService.state == .checking
+                    || chromeIntegrationService.isWorking
+            )
+        } label: {
+            Label("插件", systemImage: "puzzlepiece.extension")
+        }
+    }
+
+    private var safariPluginStatusTitle: String {
+        switch safariExtensionService.state {
+        case .unknown:
+            "Safari：尚未检查"
+        case .checking:
+            "Safari：正在检查…"
+        case .enabled:
+            "Safari：已启用"
+        case .disabled:
+            "Safari：已安装，未启用"
+        case .unavailable:
+            "Safari：启用状态需确认"
+        }
+    }
+
+    private var safariPluginStatusImage: String {
+        switch safariExtensionService.state {
+        case .enabled:
+            "checkmark.circle.fill"
+        case .disabled:
+            "exclamationmark.circle"
+        case .unknown, .checking, .unavailable:
+            "safari"
+        }
+    }
+
+    private func refreshBrowserIntegrationStates() {
+        safariExtensionService.refreshState()
+        chromeIntegrationService.refresh()
+    }
+
+    private func openBrowserIntegrationSettings() {
+        UserDefaults.standard.set(
+            ToViewSettingsTab.browsers.rawValue,
+            forKey: ToViewSettingsTab.selectionKey
+        )
+        openLegacySettingsWindow()
     }
 
     @ViewBuilder
